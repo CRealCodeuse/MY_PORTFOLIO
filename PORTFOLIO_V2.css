@@ -230,13 +230,13 @@ header { /*Propriétés de l'en-tête*/
 }
 
 .PhotoElisePortfolio {
-    width: 300px;
+    display: block;
+    width: 200px;
     height: auto;
-    flex-shrink: 0;
     margin-top: 20px;
     border-radius: 50%;
-    margin: 10px 0 15px 0;
-    column-span: 1;
+    margin: 10px auto 10px auto;
+    place-items: center;
 }
 
 /* Responsive : Réduction des marges sur petits écrans */
