@@ -31,6 +31,13 @@ body{  /*Propriétés du corps de page*/
     font-size: 16px; /*taille de la police*/
 }
 
+/*Responsive : Réduction de la taille sur petits écrans */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+}
+
 /**********************************HEADER**************************************/
 
 header { /*Propriétés de l'en-tête*/
