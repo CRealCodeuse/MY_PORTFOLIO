@@ -10,7 +10,7 @@ a{ /*propriétés des liens*/
 }
 
 strong {
-    font-weight:500; /*Epaisseur de police*/
+    font-weight:800; /*Epaisseur de police*/
 }
 
 h2, h4 {
@@ -233,9 +233,8 @@ header { /*Propriétés de l'en-tête*/
     display: block;
     width: 200px;
     height: auto;
-    margin-top: 20px;
     border-radius: 50%;
-    margin: 10px auto 10px auto;
+    margin: 40px auto 10px auto;
     place-items: center;
 }
 
@@ -273,6 +272,7 @@ header { /*Propriétés de l'en-tête*/
 .TexteBienvenue {
     color: white;
     padding: 0 15px;
+    padding-bottom: 30px;
 }
 
 .LinkedIn, .GitHub, .Codeberg, .Logo {
