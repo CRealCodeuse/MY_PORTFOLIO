@@ -28,7 +28,7 @@ body{  /*Propriétés du corps de page*/
     background-color: black; /*couleur de fond du corps de page*/
     font-weight: 300; /*Epaisseur de police*/
     font-style: normal; /*Style de police*/
-    font-size: 20px; /*taille de la police*/
+    font-size: 16px; /*taille de la police*/
 }
 
 /**********************************HEADER**************************************/
