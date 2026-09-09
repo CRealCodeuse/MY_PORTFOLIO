@@ -131,7 +131,7 @@ button.addEventListener('click', function() {
 
         //REFONTE SITE CAF
         'REFONTE DU SITE DE LA CAF - En construction':'CAF WEBSITE REDESIGN - Under construction',
-        "Je ne trouve pas le site de la CAF très ergonomique, j'ai donc décidé de le refaire à ma façon.": "I don't find the CAF website very user-friendly, so I decided to redo it my way.",
+        "Je ne trouvais pas le site de la CAF très ergonomique, j'ai donc décidé de le refaire à ma façon.": "I din't find the CAF website very user-friendly, so I decided to redo it my way.",
         '- Site plus ergonomique.': '- More user-friendly site.',
         '- Navigation plus fluide.': '- Smoother navigation.',
         '- Design plus moderne.': '- More modern design.',
