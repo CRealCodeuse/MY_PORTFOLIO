@@ -237,7 +237,6 @@ header { /*Propriétés de l'en-tête*/
     border-radius: 50%;
     margin: 10px 0 15px 0;
     column-span: 1;
-    
 }
 
 /* Responsive : Réduction des marges sur petits écrans */
@@ -282,6 +281,7 @@ header { /*Propriétés de l'en-tête*/
     padding: 10px;
     margin: 5px;
     border-radius: 5px;
+    display: inline-block;
 }
 
 .LinkedIn:hover, .GitHub:hover, .Codeberg:hover {
@@ -307,7 +307,6 @@ header { /*Propriétés de l'en-tête*/
     border-radius: 15px; /*bords arrondis*/
     margin:25px 100px;
     padding: 20px;
-
 }
 
 .TitreProjet {
