@@ -93,20 +93,29 @@ button.addEventListener('click', function() {
 
         // Présentation
         'Bienvenue sur mon portfolio !': 'Welcome on my portfolio !',
-        "Je m'appelle Elise et je suis actuellement à la recherche d'une entreprise pour un": "My name is Elise and I am currently looking for a compagny to get into a",
-        "en contrat de professionalisation.": "in a professionalization contract.",
-        "Concernant les": "Regarding",
-        ", j'ai pu apprendre le": ", I learned",
-        "et le": "and",
-        "lors de mon début de formation en": "at the beginning of my training in",
-        "Par la suite, j'ai appris": "Subsequently, I learned",
-        "le": "the", 
-        "et bien d'autres afin d'acquérir toutes les compétences nécessaires au": "and many others to learn all the skills necessary for", 
-        "nécessaires au": "necessary for", 
-        "Ici, vous pourrez voir les": "Here, you will be able to see the",
-        "que j'ai": "I have", 
-        ", qui vous permettront de comprendre mon": ", which will allow you to understand my", 
-        "Les photos et les titres des projets vous mèneront directement à leurs pages.":"Captures and titles will lead you directly to their pages.",
+        "Je m'appelle Elise et j'entre en": "My name is Elise and I'm entering a",
+        "formation Administrateur Systèmes et Réseaux": "Systems and Network Administrator training program",
+        "en Janvier qui nécessite un": "in January and requiring a", 
+        "stage de 6 mois": "6 months internship",
+        "à partir de Juin 2027.":"from June 2027.",
+
+        "J'ai commencé à programmer lors de mon début de formation en":"I started programming during my formation in",
+        "puis j'ai continué mon apprentissage en tant qu'autodidacte. Je continue d'utiliser": "then I continued to learn as a self-taught learner. I'm still using",
+        "pour mon portfolio et mes projets accessibles directement dessus.":"on my portfolio and my projects accessibles directly on it.",
+
+        "A la suite de la montée de l'IA dans la programmation, et ainsi pour aller dans un domaine tech qui me va mieux, je continue dans le":"Following the rise of AI in programming and to suit me better professionnaly, I continue in the",
+        "domaine de l'administration systèmes et réseaux":"Systems and Network Administration domain",
+
+        "J'administre et sécurise":"I administer and secure",
+        "mon propre réseau local":"my own local network",
+        "à la maison, programmé":"at home, programmed",
+        "Pi-hole sur un Raspberry Pi 5":"Pi-hole on a 5th Raspberry Pi",
+        ", et":", and",
+        "je bidouille des périphériques et composants électroniques":"I tinker with electronical computer devices and components",
+        "dès que j'ai du temps libre.":"as soon as I have free time.",
+
+        "Si besoin, vous pouvez me contacter par mail via le formulaire de contact.":"If needed, you can contact me throught my contact form.",
+
         'Bonne visite !': 'Enjoy your visit !',
         'Vous pouvez aussi me suivre sur :': 'You can also follow me on :',
         'et': 'and',
