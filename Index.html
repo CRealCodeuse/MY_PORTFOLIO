@@ -229,6 +229,118 @@
 
     </div>
 
+    <div class="divProjets">
+
+        <h3 class="TitreProjet">
+            Projet 4:<br>
+            ARCHITECTURE ET SÉCURISATION D'UN RÉSEAU LOCAL COMPLET - Maintenance permanente
+        </h3>
+
+        <div class="divProjetSeul">
+
+            <div class="ProjetDroite">
+
+                <h4 class="ProjetDescription">Conception, audit et défense en profondeur d'un réseau domestique multi-machines :</h4>
+
+                <p class="ProjetDescription">
+                    Conception et administration complète d'un réseau local de 8 appareils hétérogènes (Linux Ubuntu, Fedora, Debian, iOS) autour d'un adressage maîtrisé : IP statiques et réservations DHCP par adresse MAC, afin de figer l'identité de chaque machine et de servir de fondation aux règles de pare-feu.
+                </p>
+
+                <h4 class="ProjetDescription">Sécurité en couches (défense en profondeur) :</h4>
+                
+                <ul class="ProjetDescription">
+                    <li>Pare-feu ufw sur chaque machine, selon un principe de moindre privilège : les postes clients n'ont aucune règle entrante, les serveurs n'ouvrent que leurs ports de service, restreints au LAN ;</li> 
+                    <br>
+                    <li>Filtrage sortant liste blanche sur le poste d'administration : chaque flux sortant est une exception explicite et documentée (DNS, NTP, HTTPS, SSH ciblé, tunnel VPN) ;</li>
+                    <br>
+                    <li>Accès SSH durci et restreint par IP source (PermitRootLogin no, limitation des tentatives, fail2ban avec bannissement automatique) : seules deux machines d'administration désignées peuvent joindre les serveurs ;</li>
+                    <br>
+                    <li>Audit de sécurité système avec Lynis (248 tests) et durcissement du noyau via sysctl (11 paramètres kernel durcis) ; mises à jour de sécurité automatisées (unattended-upgrades) ;</li>
+                    <br>
+                    <li>Durcissement du Wi-Fi (WPS désactivé, WPA2-AES minimum) et doctrine documentée : la box garde la porte du LAN, le pare-feu garde chaque machine à l'intérieur.</li>
+                </ul>
+
+                <h4 class="ProjetDescription">Compétences :</h4>
+
+                <ul class="ProjetDescription">
+                    <li>Adressage IP/plan d'adressage</li>
+                    <li>DHCP</li>
+                    <li>pare-feu (ufw/nftables)</li>
+                    <li>SSH durci</li>
+                    <li>VPN (OpenVPN)</li>
+                    <li>audit de durcissement</li>
+                    <li>documentation technique et doctrine écrite</li>
+                </ul>
+
+                <h4 class="ProjetDescription">Acquis clé :</h4>
+
+                <p class="ProjetDescription">
+                    La discipline du diagnostic en entonnoir (DNS → ICMP → port → application), appliquée et documentée sur des incidents réels, comme une dérive DNS silencieuse découverte par relevé resolvectl alors que rien ne semblait en panne.
+                </p>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <div class="divProjets">
+
+        <h3 class="TitreProjet">
+            Projet 5 :<br>
+            SERVEUR DNS FILTRANT PI-HOLE SUR RASPBERRY PI<br>
+            Maintenance permanente
+        </h3>
+
+        <div class="divProjetSeul">
+
+            <div class="ProjetDroite">
+
+                <h4 class="ProjetDescription">Déploiement et exploitation d'un serveur DNS filtrant sur Raspberry Pi 5 :</h4>
+
+                <p class="ProjetDescription">
+                    Le serveur DNS du projet 2 est un des rôles servis par le réseau du projet 1. <br>
+                    <br>
+                    Transformation d'un Raspberry Pi 5 en serveur DNS récursif filtrant pour l'ensemble du réseau local : résolution centralisée, blocage des domaines publicitaires et de tracking à la source, interface d'administration chiffrée.
+                </p>
+
+                <h4 class="ProjetDescription">Réalisation :</h4>
+                
+                <ul class="ProjetDescription">
+                    <li>Installation et configuration de Pi-hole v6, résolveur amont verrouillé (Cloudflare), interface d'administration servie en HTTPS via certificat local (mkcert, PKI maison) ;</li> 
+                    <br>
+                    <li>Pare-feu minimaliste : seuls les ports de service (DNS 53, admin 443) sont ouverts, restreints au LAN ; SSH limité aux seules IP d'administration, avec fail2ban en protection anti-brute-force ;</li>
+                    <br>
+                    <li>Sauvegarde et plan de reprise : export de configuration chiffré de bout en bout (Teleporter) répliqué vers un stockage cloud chiffré, procédure de reconstruction éprouvée en réel (reconstruction intégrale du serveur avec restauration de la doctrine documentée) ;</li>
+                    <br>
+                    <li>Maintenance automatisée : mises à jour de sécurité Debian automatiques, script de mise à jour hebdomadaire planifié (cron) pour l'application elle-même ;</li>
+                    <br>
+                    <li>Nettoyage des interfaces : désactivation du Wi-Fi au profit d'un lien Ethernet unique (doctrine « un serveur fixe = une seule interface »).</li>
+                </ul>
+
+                <h4 class="ProjetDescription">Compétences :</h4>
+
+                <ul class="ProjetDescription">
+                    <li>DNS (zones, résolution, DHCP)</li>
+                    <li>Administration Debian/Raspberry Pi OS</li>
+                    <li>Pare-feu</li>
+                    <li>PKI locale (mkcert)</li>
+                    <li>Fail2ban</li>
+                    <li>Sauvegarde/restauration</li>
+                    <li>Planification (cron)</li>
+                    <li>Documentation d'exploitation</li>
+                </ul>
+
+                <h4 class="ProjetDescription">Acquis clé :</h4>
+
+                <p class="ProjetDescription">
+                    La doctrine de l'exploitation (pas seulement l'installation) : sauvegardes régulières, échéance de renouvellement de certificat tracée, rituels de vérification écrits. Un service se conçoit à l'installation, il se juge à sa reprise après panne.
+                </p>
+                
+            </div>
+        </div>
+
+    </div>
+
     <h2 class="GrandsTitresh2">COMPETENCES</h2>
 
     <div class="divCompetencesOutils">
