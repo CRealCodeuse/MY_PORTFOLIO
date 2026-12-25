@@ -461,6 +461,10 @@ header { /*Propriétés de l'en-tête*/
     text-align: center;
 }
 
+.CatCompetences {
+    color: white;
+}
+
 .CompetencesOutils {
     color: white;
     border: none;
