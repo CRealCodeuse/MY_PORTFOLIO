@@ -157,12 +157,16 @@ header { /*Propriétés de l'en-tête*/
 
 .FormulaireContact input, .FormulaireContact textarea {
     width: 500px;
-    size-adjust: auto;
+    max-width: 100%;
     padding: 10px;
     margin-top: 5px;
     border: 1px solid #ddd;
     border-radius: 5px;
     box-sizing: border-box;
+}
+
+.FormulaireContact textarea {
+    resize: vertical;
 }
 
 .envoyer {
