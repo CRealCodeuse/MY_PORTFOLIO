@@ -45,6 +45,22 @@ FormulaireContact.addEventListener('submit', (e) => {
 
 });
 
+// REDIMENSIONNER LA POP-UP QUAND LE CLAVIER APPARAÎT/DISPARAÎT (mobile)
+if (window.visualViewport) {
+    // visualViewport = la zone VRAIMENT visible (hors clavier)
+    const majHauteurPopUp = () => {
+        // La pop-up épouse la hauteur visible, clavier déployé ou non
+        PopUp.style.height = window.visualViewport.height + 'px';
+    };
+
+    // À chaque redimensionnement de la zone visible (clavier ouvert/fermé,
+    // rotation de l'écran, barre d'adresse qui se replie), on réajuste
+    window.visualViewport.addEventListener('resize', majHauteurPopUp);
+
+    // Et un premier calibrage au chargement de la page
+    majHauteurPopUp();
+}
+
 //VARIABLES TRADUCTION FRANCAIS/ANGLAIS
 const button = document.querySelector('.English');
 let isTranslated = false;

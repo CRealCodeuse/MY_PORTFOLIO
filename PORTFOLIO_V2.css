@@ -145,6 +145,7 @@ header {
     background-color: black; /* fond noir */
     align-items: center; /* centrage horizontal des enfants */
     justify-content: center; /* centrage du contenu dans l'axe principal */
+    overflow-y: auto; /* la pop-up défile en interne, pas la page derrière */
 }
 
 @media (max-width:480px) {
