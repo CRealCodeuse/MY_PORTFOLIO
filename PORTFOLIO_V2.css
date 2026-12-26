@@ -4,6 +4,10 @@
     font-family: "Poppins", sans-serif; /* police Poppins partout, sans-serif de secours */
 }
 
+img {
+    max-width: 100%; /* aucune image ne peut dépasser la largeur de son parent */
+}
+
 a{
     text-decoration: none; /* retire le soulignement des liens */
     color: white; /* texte blanc */
@@ -42,39 +46,44 @@ body{
 /**********************************HEADER : GENERAL**************************************/
 
 header { 
-    margin: 0 0 30px 0; /* 30 px d'espace sous l'élément */
+    margin: 25px 100px 30px 100px; /* mêmes marges latérales que les blocs (100 px) */
     display: flex; /* active Flexbox */
     flex-direction: column; /* empile les enfants verticalement */
     align-items: center; /* centrage horizontal des enfants */
-    top: 0; /*position en haut de la page*/
     border-radius: 10px; /* coins arrondis de 10 px */
 }
 
-@media (max-width: 768px) { /*Responsive écrans moyens*/
+@media (min-width: 1200px) { /*Responsive grands écrans */
     header {
-        margin: 15px 10px; /* marges réduites autour */
-        padding: 10px; /* espace intérieur de 10 px */
+        max-width: 1100px;      /* même borne que les blocs */
+        margin-left: auto;      /* centrage horizontal */
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 1024px) { /*Responsive écrans moyens */
+    header {
+        margin-left: 20px;   /* mêmes marges que les blocs */
+        margin-right: 20px;
     }
 }
 
 @media (max-width: 480px) { /*Responsive petits écrans */
     header {
-        width:100%; /* pleine largeur disponible */
-        margin-left: 0; /* aucune marge à gauche */
-        margin-right: 0; /* aucune marge à droite */
+        margin: 15px; /* mêmes marges que les blocs */
     }
 }
 
 /**********************************HEADER : BANNIERE**************************************/
 
 .Banniere {
-    width: 95%; /* 95 % de la largeur du parent */
+    width: 100%; /* 100% de la largeur du parent */
     border-radius: 15px; /* coins arrondis de 15 px */
 }
 
 @media(max-width:480px) { /* Responsive : petits écrans */
     .Banniere {
-        width:100%; /* 95 % de la largeur du parent */
+        width: 100%;        /* pleine largeur de l'en-tête */
     }
 }
 
@@ -285,7 +294,7 @@ header {
 
 /* Responsive : Réduction des marges sur petits écrans */
 @media (max-width: 768px) {
-    .photoElisePortfolio {
+    .PhotoElisePortfolio {
         margin: 15px 10px; /* Marges réduites pour tablettes */
         padding: 10px; /* Padding réduit */
     }
@@ -299,7 +308,7 @@ header {
     }
 }
 
-.presentation{
+.Presentation{
     text-align: left; /* texte aligné à gauche */
     padding: 0 0; /* aucun espace intérieur */
     margin: 15px 0; /* marges : 15 px verticales */
@@ -523,7 +532,7 @@ header {
     text-align: center; /* texte centré */
 }
 
-@media(max-width){
+@media(max-width:480px){
     .divCompetences {
         min-width: 100%; /* chaque bloc occupe toute la largeur (empilage) */
         padding: 10px; /* espace intérieur réduit */
@@ -539,7 +548,7 @@ header {
     display: inline-block;
 }
 
-@media(max-width){
+@media(max-width:480px){
     .Logo {
         height: 40px;                 /* logos légèrement réduits */
         width: 40px;
