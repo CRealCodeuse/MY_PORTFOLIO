@@ -232,7 +232,7 @@ button.addEventListener('click', function() {
 
         "Déploiement et exploitation d'un serveur DNS filtrant sur Raspberry Pi 5 :":"Deployment and operation of a filtering DNS server on Raspberry Pi 5 :",
 
-        "Le serveur DNS du projet 2 est un des rôles servis par le réseau du projet 1.":"The DNS server of Project 2 is one of the roles served by the network of Project 1.",
+        "Le serveur DNS du projet 5 est un des rôles servis par le réseau du projet 4.":"The DNS server of the 5th project is one of the roles served by the network of the 4th project.",
 
         "Transformation d'un Raspberry Pi 5 en serveur DNS récursif filtrant pour l'ensemble du réseau local : résolution centralisée, blocage des domaines publicitaires et de tracking à la source, interface d'administration chiffrée.":"Turning a Raspberry Pi 5 into a filtering recursive DNS server for the entire local network: centralized resolution, ad and tracking domain blocking at the source, encrypted administration interface.",
 
