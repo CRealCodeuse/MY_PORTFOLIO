@@ -4,14 +4,6 @@
     font-family: "Poppins", sans-serif; /* police Poppins partout, sans-serif de secours */
 }
 
-.divCompetences {
-    outline: 2px solid lime; /* debug : bordure verte du bloc */
-}
-
-.Logo {
-    outline: 2px solid yellow; /* debug : bordure jaune des badges */
-}
-
 img {
     max-width: 100%; /* aucune image ne peut dépasser la largeur de son parent */
 }
