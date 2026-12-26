@@ -100,6 +100,9 @@ button.addEventListener('click', function() {
         'A VENIR': 'COMING SOON',
 
         // Présentation
+
+        "Bienvenue sur mon portfolio !":"Welcome on my portfolio !",
+
         "Je m'appelle Elise et j'entre en": "My name is Elise and I'm entering a",
         "formation Administrateur Systèmes et Réseaux": "Systems and Network Administrator training program",
         "en Janvier qui nécessite un": "in January which requires a",
@@ -124,7 +127,11 @@ button.addEventListener('click', function() {
         "dès que j'ai du temps libre.": "whenever I have free time.",
 
         "Si besoin, vous pouvez me contacter par mail via le formulaire de contact.": "If needed, you can contact me by email via the contact form.",
+
         "Vous pouvez aussi me suivre sur :": "You can also follow me on:",
+
+        "Bonne visite !":"Enjoy your visit !",
+
         //TITRE SECTION : PROJETS :
 
         'MES PROJETS :': 'MY PROJECTS :',
