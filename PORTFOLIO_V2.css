@@ -74,8 +74,7 @@ header {
 
 @media(max-width:480px) { /* Responsive : petits écrans */
     .Banniere {
-        width:95%; /* 95 % de la largeur du parent */
-        margin-left: -15px; /* décalage de 15 px vers la gauche */
+        width:100%; /* 95 % de la largeur du parent */
     }
 }
 
