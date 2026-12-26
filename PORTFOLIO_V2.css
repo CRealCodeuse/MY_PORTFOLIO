@@ -481,6 +481,9 @@ header {
         padding: 0 5px; /* texte plus proche des bords */
         margin: 5px 0; /* marges verticales réduites */
     }
+    ul.ProjetDescription { /* Les listes gardent de la place pour leurs puces */
+        padding-left: 20px; /* espace pour dessiner les puces à l'intérieur du cadre */
+    }
 }
 
 /*****************************************COMPETENCES**********************************/
