@@ -101,7 +101,7 @@ button.addEventListener('click', function() {
 
         // Présentation
 
-        "Bienvenue sur mon portfolio !":"Welcome on my portfolio !",
+        "Bienvenue sur mon portfolio (Mon premier projet) !":"Welcome on my portfolio (My first project) !",
 
         "Je m'appelle Elise et j'entre en": "My name is Elise and I'm entering a",
         "formation Administrateur Systèmes et Réseaux": "Systems and Network Administrator training program",
