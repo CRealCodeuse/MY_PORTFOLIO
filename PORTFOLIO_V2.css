@@ -1,251 +1,231 @@
 /***********************************PROPRIETES GENERALES**************************************/
 
 *{
-    font-family: "Poppins", sans-serif; /*police et style d'écriture*/
+    font-family: "Poppins", sans-serif; /* police Poppins partout, sans-serif de secours */
 }
 
-a{ /*propriétés des liens*/
-    text-decoration: none; /*décoration du texte des liens*/
-    color: white; /*couleur des liens*/
+a{
+    text-decoration: none; /* retire le soulignement des liens */
+    color: white; /* texte blanc */
 }
 
 strong {
-    font-weight:800; /*Epaisseur de police*/
+    font-weight:800; /* graisse épais */
 }
 
 h2, h4 {
-    font-weight: 800; /*Epaisseur de police*/
+    font-weight: 800; /* graisse épais */
 }
 
 h3 {
-    background-color: #fff3f3;
-    border-radius: 10px;
-    width: fit-content;
-    padding: 10px;
+    background-color: #fff3f3; /* fond rose très pâle */
+    border-radius: 10px; /* coins arrondis de 10 px */
+    width: fit-content; /* largeur épousant le texte */
+    padding: 10px; /* espace intérieur de 10 px */
 }
 
-body{  /*Propriétés du corps de page*/
-    background-color: black; /*couleur de fond du corps de page*/
-    font-weight: 300; /*Epaisseur de police*/
-    font-style: normal; /*Style de police*/
-    font-size: 16px; /*taille de la police*/
+body{ 
+    background-color: black; /* fond noir */
+    font-weight: 300; /*gras fin */
+    font-style: normal; /* style droit, pas italique */
+    font-size: 16px; /* texte de 16 px */
 }
 
-/*Responsive : Réduction de la taille sur petits écrans */
+/*GENERAL : RESPONSIVE PETITS ECRANS*/
+
 @media (max-width: 480px) {
     body {
-        font-size: 14px;
+        font-size: 14px; /* texte de 14 px */
     }
 }
 
-/**********************************HEADER**************************************/
+/**********************************HEADER : GENERAL**************************************/
 
-header { /*Propriétés de l'en-tête*/
-    margin: 0 0 30px 0; /*espace en dessous de l'en-tête*/
-    display: flex; /*Utilisation de Flexbox*/
-    flex-direction: column; /* Empilement vertical */
-    align-items: center; /* Centre tout horizontalement */
+header { 
+    margin: 0 0 30px 0; /* 30 px d'espace sous l'élément */
+    display: flex; /* active Flexbox */
+    flex-direction: column; /* empile les enfants verticalement */
+    align-items: center; /* centrage horizontal des enfants */
     top: 0; /*position en haut de la page*/
-    border-radius: 10px; /*bords arrondis*/
+    border-radius: 10px; /* coins arrondis de 10 px */
 }
 
-/*Responsive : Réduction de la taille sur petits écrans */
-@media (max-width: 768px) {
+@media (max-width: 768px) { /*Responsive écrans moyens*/
     header {
-        margin: 15px 10px;
-        padding: 10px; 
+        margin: 15px 10px; /* marges réduites autour */
+        padding: 10px; /* espace intérieur de 10 px */
     }
 }
 
-/*Responsive : Réduction de la taille sur petits écrans */
-@media (max-width: 480px) {
+@media (max-width: 480px) { /*Responsive petits écrans */
     header {
-        width:100%;
-        margin-left: 0;
-        margin-right: 0; 
+        width:100%; /* pleine largeur disponible */
+        margin-left: 0; /* aucune marge à gauche */
+        margin-right: 0; /* aucune marge à droite */
     }
 }
 
-.Banniere { /*Nom et prénom dans l'en-tête*/
-    width: 95%;
-    border-radius: 15px;
+/**********************************HEADER : BANNIERE**************************************/
+
+.Banniere {
+    width: 95%; /* 95 % de la largeur du parent */
+    border-radius: 15px; /* coins arrondis de 15 px */
 }
 
-@media(max-width:480px) {
+@media(max-width:480px) { /* Responsive : petits écrans */
     .Banniere {
-        width:95%;
-        margin-left: -15px;
+        width:95%; /* 95 % de la largeur du parent */
+        margin-left: -15px; /* décalage de 15 px vers la gauche */
     }
 }
+
+/****************************HEADER : DIV BOUTONS CONTACT ET LANGUE***************************/
 
 .HeadButtons {
-    display:flex;
-    justify-content: space-around; /* Un à gauche, un à droite */
-    align-items: center; /* Centre verticalement */
-    margin-bottom: 15px;
-    padding: 0 20px; /* Espacement sur les côtés */
+    display:flex; /* active Flexbox */
+    justify-content: space-around; /* répartit les enfants avec de l'espace autour */
+    align-items: center; /* alignement vertical commun des enfants */
+    margin-bottom: 15px; /* 15 px d'espace sous l'élément */
+    padding: 0 20px; /* espace intérieur de 20 px à gauche et à droite */
 }
 
-/*BOUTON ME CONTACTER*/
+/**************************HEADER : BOUTONS ME CONTACTER ET ENGLISH****************************/
 
-.IconeBulle {
-    vertical-align: middle;
+.IconeBulle, .FlagEngland {
+    vertical-align: middle; /* alignement vertical au milieu du texte */
+    padding-right: 5px; /*Espace de 5px à droite des icones*/
 }
 
-.BoutonContact {
-    border: 2px solid black;
-    font-size: 20px;
-    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/
-    cursor: pointer;
-    border-radius: 5px;
-    padding:8px;
-    color: white;
+.BoutonContact, .English {
+    border: 2px solid black; /* bordure noire de 2 px */
+    font-size: 20px; /* texte de 20 px */
+    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /* dégradé de rouges sombres */
+    cursor: pointer; /* main au survol : cliquable */
+    border-radius: 5px; /* coins arrondis de 5 px */
+    padding:8px; /* espace intérieur de 8 px */
+    color: white; /* texte blanc */
 }
 
-.BoutonContact:hover {
-    background-color:#fff3f3;
+.BoutonContact:hover, .English:hover {
+    background:#dcc6c6; /*Fond en rose pâle*/
+    color: black; /*Texte noir*/
 }
+
+@media (max-width:480px){ /*Responsive petits écrans*/
+    .BoutonContact, .English {
+        text-decoration: none; /* retire le soulignement des liens */
+        color: white; /* texte blanc */
+        padding: 10px; /* espace intérieur de 10 px */
+        border-radius: 10px; /* coins arrondis de 10 px */
+    }
+}
+
+/**********************************HEADER : POP UP CONTACT**************************************/
 
 .TitrePopUp {
     text-align: center;
 }
 
 .PopUp {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: black;
-    align-items: center;      /* centrage vertical */
-    justify-content: center; /* centrage horizontal */
+    display: none; /* caché par défaut */
+    position: fixed; /* fixé par rapport à l'écran, insensible au scroll */
+    z-index: 1000; /* au-dessus de tout le reste */
+    left: 0; /* collé au bord gauche de l'écran */
+    top: 0; /* collé au bord haut de l'écran */
+    width: 100%; /* pleine largeur de l'écran */
+    height: 100%; /* pleine hauteur de l'écran */
+    background-color: black; /* fond noir */
+    align-items: center;      /* centrage horizontal des enfants */
+    justify-content: center; /* centrage du contenu dans l'axe principal */
 }
 
 .ContenuPopUp {
-    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/
-    color: white;
-    padding: 30px;
-    border-radius: 10px;
-    width: 90%;
-    max-width: 500px;
-    position: relative;
-    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /* dégradé de rouges sombres */
+    color: white; /* texte blanc */
+    padding: 30px; /* espace intérieur de 30 px */
+    border-radius: 10px; /* coins arrondis de 10 px */
+    width: 90%; /* 90 % de la largeur disponible */
+    max-width: 500px; /* jamais plus de 500 px de large */
+    position: relative; /* sert de repère aux enfants positionnés en absolute */
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3); /* ombre portée décalée, noire à 30 % d'opacité */
 }
 
 .Fermer {
-    position: absolute;
-    right: 35px;
-    top: 15px;
-    font-size: 30px;
-    font-weight: bold;
-    color: #aaa;
-    cursor: pointer;
+    position: absolute; /* positionné par rapport au parent relatif */
+    right: 35px; /* à 35 px du bord droit */
+    top: 15px; /* à 15 px du bord haut */
+    font-size: 30px; /* texte de 30 px */
+    font-weight: bold; /* gras */
+    color: #aaa; /* texte gris clair */
+    cursor: pointer; /* main au survol : cliquable */
 }
 
 .Fermer:hover {
-    color:white;
+    color:white; /* texte blanc au survol */
 }
 
 .FormulaireContact label {
-    
-    display: block;
-    margin-top: 15px;
+    display: block; /* l'élément occupe sa propre ligne */
+    margin-top: 15px; /* 15 px d'espace au-dessus */
 }
 
 .FormulaireContact input, .FormulaireContact textarea {
-    width: 500px;
-    max-width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    box-sizing: border-box;
+    width: 500px; /* largeur de 500 px */
+    max-width: 100%; /* jamais plus large que le parent */
+    padding: 10px; /* espace intérieur de 10 px */
+    margin-top: 5px; /* 5 px d'espace au-dessus */
+    border: 1px solid #ddd; /* bordure grise claire de 1 px */
+    border-radius: 5px; /* coins arrondis de 5 px */
+    box-sizing: border-box; /* bordure et padding comptés dans la largeur */
 }
 
 .FormulaireContact textarea {
-    resize: vertical;
+    resize: vertical; /* redimensionnable en hauteur uniquement */
 }
 
-.envoyer {
-    margin-top: 20px;
-    padding: 10px 15px;
-    background-color:#e09095;
-    color: black;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 20px;
+.Envoyer {
+    margin-top: 20px; /* 20 px d'espace au-dessus */
+    padding: 10px 15px; /* espace intérieur : 10 px vertical, 15 px horizontal */
+    background-color:#e09095; /* fond rose clair */
+    color: black; /* texte noir */
+    border: none; /* aucune bordure */
+    border-radius: 10px; /* coins arrondis de 10 px */
+    cursor: pointer; /* main au survol : cliquable */
+    font-size: 20px; /* texte de 20 px */
 }
 
 .envoyer:hover {
-    background-color:#471c23;
-    color: white;
+    background-color:#471c23; /* fond rouge très sombre au survol */
+    color: white; /* texte blanc au survol */
 }
 
-/*BOUTON TRADUCTION*/
-.English { /*Bouton pour passer en anglais*/
-    font-size: 20px; /*taille de la police*/
-    border: black 2px solid; /*bordure du bouton*/
-    background: linear-gradient(to right, #622930, #471c23, rgb(52, 21, 26)); /*couleur de fond de la présentation*/ /*police et style d'écriture*/
-    cursor:pointer;
-    border-radius: 5px;
-    padding:8px;
-    color: white;
+/********************************PRESENTATION PORTFOLIO***************************************/
+
+.divPresentation {
+    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /* dégradé de rouges sombres */
+    margin: 25px 100px; /* marges : 25 px verticales, 100 px latérales */
+    padding: 10px 20px 10px 20px ; /* espace intérieur de 20 px à G et D, et 10px en H et B */
+    border-radius: 15px; /*coins arrondis de 15 px */
+    align-items: center; /* centrage horizontal des enfants */
+    gap : 30px; /* espace de 30 px entre les éléments */
 }
 
-.English:hover {
-    background-color:#fff3f3;
-}
-
-.FlagEngland { 
-    padding-right: 5px;
-}
-
-/*RESPONSIVE BOUTONCONTACT ET ENGLISH*/
-
-@media (max-width:480px){
-    .BoutonContact, .English {
-        text-decoration: none;
-        color: white;
-        padding: 10px;
-        border-radius: 10px;
-    }
-}
-
-/********************PRESENTATION PORTFOLIO*********************/
-
-
-.divPresentation { /*Présentation générale*/
-    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/
-    margin: 25px 100px; /*marge autour de la présentation*/
-    padding: 0 20px 0 20px ; /*espace autour du texte*/
-    border-radius: 15px; /*bords arrondis*/
-    display: grid;
-    grid-template-columns: 2;
-    align-items: center;
-    gap : 30px;
-    
-}
-
-@media (max-width:480px) {
+@media (max-width:480px) { /*Responsive petits écrans*/
     .divPresentation {
-        display: flex; /*Utilisation de Flexbox*/
-        flex-direction: column; /* Empilement vertical */
-        margin: 15px;
-        padding: 15px;
-        gap: 5px;
+        display: flex; /* active Flexbox */
+        flex-direction: column; /* empile les enfants verticalement */
+        margin: 15px; /* marges réduites autour */
+        padding: 15px; /* espace intérieur de 15 px */
+        gap: 5px; /* espace de 5 px entre les éléments */
     }
 }
 
 .PhotoElisePortfolio {
-    display: block;
-    width: 200px;
-    height: auto;
-    border-radius: 50%;
-    margin: 40px auto 10px auto;
-    place-items: center;
+    display: block; /* l'élément occupe sa propre ligne */
+    width: 200px; /* largeur de 200 px */
+    height: auto; /* hauteur proportionnelle, proportions conservées */
+    border-radius: 50%; /* arrondi total : photo ronde */
+    margin: 40px auto 10px auto; /* centrée horizontalement, 40 px au-dessus, 10 px en dessous */
 }
 
 /* Responsive : Réduction des marges sur petits écrans */
@@ -258,34 +238,199 @@ header { /*Propriétés de l'en-tête*/
 
 /* Responsive : Réduction des marges sur petits écrans */
 @media (max-width: 480px) {
-    .photoElisePortfolio {
-        margin: 0;
+    .PhotoElisePortfolio {
+        margin: 0; /* aucune marge */
         width:300px;
     }
 }
 
-.presentation{ /*Texte de la présentation générale*/
-    text-align: left; /*alignement du texte*/
-    padding: 0 0; /*espace autour du texte*/
-    margin: 15px 0;
-    grid-column-start: 2;
+.presentation{
+    text-align: left; /* texte aligné à gauche */
+    padding: 0 0; /* aucun espace intérieur */
+    margin: 15px 0; /* marges : 15 px verticales */
 }
 
 .TitreBienvenue {
-    color: white;
-    font-weight: 900;
-    padding: 15px;
-    width: fit-content;
-    border-radius: 5px;
+    color: white; /* texte blanc */
+    font-weight: 900; /* gras maximal */
+    padding: 15px; /* espace intérieur de 15 px */
+    width: fit-content; /* largeur épousant le contenu */
+    border-radius: 5px; /* coins arrondis de 5 px */
 }
 
 .TexteBienvenue {
-    color: white;
-    padding: 0 15px;
-    padding-bottom: 30px;
+    color: white; /* texte blanc */
+    padding: 0 15px; /* espace intérieur de 15 px à gauche et à droite */
+    padding-bottom: 30px; /* espace de 30 px sous le texte */
 }
 
-.LinkedIn, .GitHub, .Codeberg, .Logo {
+.LinkedIn, .GitHub {
+    color: black; /* texte noir */
+    background-color: whitesmoke; /* fond gris très clair */
+    padding: 10px; /* espace intérieur de 10 px */
+    margin: 5px; /* marges de 5 px autour */
+    border-radius: 5px; /* coins arrondis de 5 px */
+    display: inline-block; /* en ligne, mais avec largeur/hauteur réglables */
+}
+
+.LinkedIn:hover, .GitHub:hover {
+    color: #5b1717; /* texte rouge sombre au survol */
+}
+
+.ImgLinkedIn, .ImgGitHub {
+    vertical-align: middle; /* alignement vertical au milieu du texte */
+}
+
+/*************************************TITRE MES PROJETS***********************************/
+
+.GrandsTitresh2{ 
+    margin: 15px 0 15px 0 ; /* marges : 15 px verticales */
+    color: white; /* texte blanc */
+    text-align: center; /* texte centré */
+}
+
+/***********************DIV GENERALE PROJETS*********************************************/
+
+.divProjets{
+    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /* dégradé de rouges sombres */
+    border-radius: 15px; /* coins arrondis de 15 px */
+    margin:25px 100px; /* marges : 25 px verticales, 100 px latérales */
+    padding: 20px; /* espace intérieur de 20 px */
+}
+
+.TitreProjet {
+    padding:15px; /* espace intérieur de 15 px */
+    background-color: whitesmoke; /* fond gris très clair */
+    text-align: center; /* texte centré */
+    width: 50%; /* 50 % de la largeur du parent */
+    margin: 15px auto 30px auto; /* centré horizontalement, 30 px en dessous */
+    color: black; /* texte noir */
+}
+
+@media (max-width:480px) { /* Responsive : petits écrans */
+    .divProjets {
+        display: flex; /* active Flexbox */
+        flex-direction: column; /* empile les enfants verticalement */
+        margin: 15px; /* marges réduites autour */
+        padding: 15px; /* espace intérieur de 15 px */
+    }
+}
+
+.divProjetSeul {
+    display: flex; /* active Flexbox */
+    gap: 30px; /* espace de 30 px entre les éléments */
+    align-items: flex-start;
+}
+
+.ProjetGauche, .ProjetDroite {
+    flex:1; /* part égale de l'espace disponible */
+}
+
+.ProjetGauche {
+    display: flex; /* active Flexbox */
+    flex-direction: column; /* empile les enfants verticalement */
+    align-items: center; /* centrage horizontal des enfants */
+    width:100%; /* pleine largeur disponible */
+}
+
+.ProjetDroite {
+    color: white; /* texte blanc */
+}
+
+@media (max-width:480px) { /* Responsive : petits écrans */
+    .divProjetSeul {
+        flex-direction: column; /* empile les enfants verticalement */
+    }
+}
+
+.TitreProjet:hover {
+    color:white; /* texte blanc au survol */
+    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /* dégradé de rouges sombres */
+    padding: 15px; /* espace intérieur de 15 px */
+    border-radius: 10px; /* coins arrondis de 10 px */
+    border: 2px solid white; /* bordure blanche de 2 px */
+}
+
+@media (max-width:480px) { /* Responsive : petits écrans */
+    .TitreProjet {
+        padding:15px; /* espace intérieur de 15 px */
+        width: 90%; /* 90 % de la largeur du parent */
+        text-align: center; /* texte centré */
+        margin-left: 0; /* aucune marge à gauche */
+        margin-right: 0; /* aucune marge à droite */
+        margin-top: 0; /* aucune marge au-dessus */
+        text-decoration: none; /* retire le soulignement des liens */
+        color: black; /* texte noir */
+    }
+}
+
+.Captures {
+    max-width: 100%; /* jamais plus large que le parent */
+    width: 100%; /* pleine largeur disponible */
+    height: auto; /* hauteur proportionnelle, proportions conservées */
+    display:block; /* l'élément occupe sa propre ligne */
+    margin: 0 auto 20px; /* centré horizontalement, 20 px en dessous */
+    border-radius: 5px; /* coins arrondis de 5 px */
+}
+
+@media (max-width:480px) { /* Responsive : petits écrans */
+    .Captures {
+        margin: 5px auto; /* marges réduites, centré */
+        max-width: 100%; /* jamais plus large que le parent */
+        width: 100%; /* pleine largeur disponible */
+    }
+}
+
+.ProjetDescription {
+    padding: 0 30px 0 30px; /* espace intérieur de 30 px à gauche et à droite */
+}
+
+@media (max-width:480px) { /* Responsive : petits écrans */
+    .ProjetDescription {
+        margin: 10px; /* marges de 10 px autour */
+        padding: 10px; /* espace intérieur de 10 px */
+
+    }
+}
+
+/*****************************************COMPETENCES**********************************/
+
+.divCompetencesOutils{ 
+    display: flex; /* active Flexbox */
+    gap: 20px; /* espace de 20 px entre les éléments */
+    flex-wrap: wrap; /* autorise le passage à la ligne si l'écran est étroit */
+    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /* dégradé de rouges sombres */
+    margin: 25px 100px; /* marges : 25 px verticales, 100 px latérales */
+    padding: 0 15px 0 15px; /* espace intérieur de 15 px à gauche et à droite */
+    border-radius: 15px; /* coins arrondis de 15 px */
+    text-align: center; /* texte centré */
+}
+
+@media (max-width:480px) { /* Responsive : petits écrans */
+    .divCompetencesOutils {
+        display: flex; /* active Flexbox */
+        flex-direction: column; /* empile les enfants verticalement */
+        margin: 15px; /* marges réduites autour */
+        padding: 15px; /* espace intérieur de 15 px */
+
+    }
+    .divCompetencesOutils .ProjetDescription{
+        padding-top: 0px; /* aucun espace au-dessus du texte */
+    }
+    .TitreBienvenue, .TitreOutils {
+        margin:0; /* aucune marge */
+    }
+}
+
+.divCompetences {
+    border: none; /* aucune bordure */
+    flex: 1; /* part égale de l'espace disponible */
+    min-width: 300px; /* jamais plus étroit que 300 px */
+    padding: 25px; /* espace intérieur de 25 px */
+    text-align: center; /* texte centré */
+}
+
+.Logo {
     color: black;
     background-color: whitesmoke;
     padding: 10px;
@@ -294,182 +439,12 @@ header { /*Propriétés de l'en-tête*/
     display: inline-block;
 }
 
-.LinkedIn:hover, .GitHub:hover, .Codeberg:hover {
-    color: #5b1717;
-}
-
-.ImgLinkedIn, .ImgGitHub, .ImgCodeberg {
-    vertical-align: middle;
-}
-
-/**********TITRES MES PROJETS ET CE QUE J'UTILISE***********/
-
-.GrandsTitresh2{ 
-    margin: 15px 0 15px 0 ; /*marge autour du titre*/
-    color: white;
-    text-align: center;
-}
-
-/***********************TOUS LES PROJETS*********************/
-
-.divProjets{
-    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/; /*couleur de fond de la grille*/
-    border-radius: 15px; /*bords arrondis*/
-    margin:25px 100px;
-    padding: 20px;
-}
-
-.TitreProjet {
-    padding:15px;
-    background-color: whitesmoke;
-    text-align: center;
-    width: 50%;
-    margin: 15px auto 30px auto;
-    color: black;
-}
-
-@media (max-width:480px) {
-    .divProjets {
-        display: flex; /*Utilisation de Flexbox*/
-        flex-direction: column; /* Empilement vertical */
-        margin: 15px;
-        padding: 15px;
-
-    }
-}
-
-.divProjetSeul {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start
-}
-
-.ProjetGauche, .ProjetDroite {
-    flex:1;
-}
-
-.ProjetGauche {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width:100%;
-}
-
-.ProjetDroite {
-    color: white;
-}
-
-@media (max-width:480px) {
-    .divProjetSeul {
-        flex-direction: column;
-    }
-}
-
-.TitreProjet:hover {
-    color:white; /* Rend le texte transparent pour voir le contour */
-    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/
-    padding: 15px;
-    border-radius: 10px;
-    border: 2px solid white;
-}
-
-@media (max-width:480px) {
-    .TitreProjet {
-        padding:15px;
-        width: 90%;
-        text-align: center;
-        justify-content: center;
-        margin-left: 0;
-        margin-right: 0;
-        margin-top: 0;
-        text-decoration: none;
-        color: black;
-    }
-}
-
-.Captures { /*captures d'écran*/
-    max-width: 100%; /*largeur max*/
-    width: 100%;
-    height: auto; /*hauteur max*/
-    display:block;
-    margin: 0 auto 20px; /* Centre l'image */
-    border-radius: 5px;
-}
-
-@media (max-width:480px) {
-    .Captures {
-        margin: 5px auto;
-        max-width: 100%;
-        width: 100%;
-    }
-}
-
-.ProjetDescription {
-    padding: 0 30px 0 30px;
-}
-
-@media (max-width:480px) {
-    .projetDescription {
-        margin: 10px;
-        padding: 10px;
-
-    }
-}
-
-/***************COMPETENCES ET OUTILS UTILISES******************/
-
-.divCompetencesOutils{ /*Compétences et outils utilisés*/
-    display: flex; /*disposition en grille*/
-    gap: 20px;
-    flex-wrap: wrap;
-    background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/
-    margin: 25px 100px; /*marge autour de la grille*/
-    padding: 0 15px 0 15px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-@media (max-width:480px) {
-    .divCompetencesOutils {
-        display: flex; /*Utilisation de Flexbox*/
-        flex-direction: column; /* Empilement vertical */
-        margin: 15px;
-        padding: 15px;
-
-    }
-
-    .divCompetencesOutils .ProjetDescription{
-        padding-top: 0px;
-    }
-
-    .TitreBienvenue, .TitreOutils {
-        margin:0;
-    }
-}
-
-.divCompetences {
-    border: none;
-    flex: 1;
-    min-width: 300px;
-    padding: 25px;
-    text-align: center;
-}
-
-.TitreCompetences {
-    background-color: none;
-    padding: 10px;
-    width: fit-content;
-    border-radius: 5px;
-    color: black;
-    text-align: center;
-}
-
 .CatCompetences {
-    color: white;
+    color: white; /* texte blanc */
 }
 
 .CompetencesOutils {
-    color: white;
-    border: none;
-    padding: 15px;
+    color: white; /* texte blanc */
+    border: none; /* aucune bordure */
+    padding: 15px; /* espace intérieur de 15 px */
 }
