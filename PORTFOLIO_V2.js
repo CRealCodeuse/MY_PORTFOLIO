@@ -6,7 +6,7 @@ const FormulaireContact = document.querySelector('.FormulaireContact')
 
 //OUVRIR POP UP DE CONTACT
 BoutonContact.addEventListener('click', () => {
-   PopUp.style.display = 'block'; 
+   PopUp.style.display = 'flex'; 
 });
 
 //FERMER POP UP DE CONTACT

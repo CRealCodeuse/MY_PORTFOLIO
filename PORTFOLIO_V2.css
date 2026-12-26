@@ -119,20 +119,19 @@ header { /*Propriétés de l'en-tête*/
     width: 100%;
     height: 100%;
     background-color: black;
-    overflow-y: auto; /* Permet le scroll sur tout l'écran */
+    align-items: center;      /* centrage vertical */
+    justify-content: center; /* centrage horizontal */
 }
 
 .ContenuPopUp {
     background: linear-gradient(to right, rgb(98, 41, 48), rgb(71, 28, 35), rgb(52, 21, 26)); /*couleur de fond de la présentation*/
     color: white;
-    margin: 10% auto;
     padding: 30px;
     border-radius: 10px;
     width: 90%;
     max-width: 500px;
     position: relative;
     box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);
-    top:0;
 }
 
 .Fermer {
