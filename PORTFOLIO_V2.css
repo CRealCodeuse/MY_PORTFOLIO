@@ -549,12 +549,14 @@ header {
     margin: 5px;
     border-radius: 5px;
     display: inline-block;
+    height: 48px;
+    width: auto;
 }
 
 @media(max-width:480px){
     .Logo {
         height: 40px;                 /* logos légèrement réduits */
-        width: 40px;
+        width: auto;
         padding: 6px;                 /* espace intérieur réduit */
         margin: 3px;                  /* marges réduites */
     }
