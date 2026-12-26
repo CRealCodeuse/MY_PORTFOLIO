@@ -4,6 +4,14 @@
     font-family: "Poppins", sans-serif; /* police Poppins partout, sans-serif de secours */
 }
 
+.divCompetences {
+    outline: 2px solid lime; /* debug : bordure verte du bloc */
+}
+
+.Logo {
+    outline: 2px solid yellow; /* debug : bordure jaune des badges */
+}
+
 img {
     max-width: 100%; /* aucune image ne peut dépasser la largeur de son parent */
 }
@@ -539,7 +547,15 @@ header {
     .divCompetences {
         min-width: 100%; /* chaque bloc occupe toute la largeur (empilage) */
         padding: 10px; /* espace intérieur réduit */
+        display: flex; /* active Flexbox pour le mur de logos */
+        flex-wrap: wrap; /* autorise les logos à passer à la ligne */
+        justify-content: center; /* centre chaque rangée de logos */
+        align-items: center; /* aligne les logos sur un axe commun */
+        gap: 5px; /* espace régulier entre les badges */
     }
+    .divCompetences h4{
+    flex-basis: 100%; /* le titre occupe 100 % de la ligne : il force son propre rang */
+    }  
 }
 
 .Logo {
