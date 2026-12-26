@@ -194,7 +194,7 @@ header {
     font-size: 20px; /* texte de 20 px */
 }
 
-.envoyer:hover {
+.Envoyer:hover {
     background-color:#471c23; /* fond rouge très sombre au survol */
     color: white; /* texte blanc au survol */
 }
@@ -417,7 +417,7 @@ header {
     .divCompetencesOutils .ProjetDescription{
         padding-top: 0px; /* aucun espace au-dessus du texte */
     }
-    .TitreBienvenue, .TitreOutils {
+    .TitreBienvenue {
         margin:0; /* aucune marge */
     }
 }
