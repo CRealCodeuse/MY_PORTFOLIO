@@ -395,6 +395,87 @@
 
     </div>
 
+    <div class="divProjets">
+
+        <h3 class="TitreProjet">
+            Projet 6 :<br>
+            TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD et LEDs)<br>
+            Observabilité permanente
+        </h3>
+
+        <div class="divProjetSeul">
+
+            <div class="ProjetDroite">
+
+                <h4 class="ProjetDescription">Conception, câblage et fiabilisation d'un afficheur physique pour le serveur DNS du réseau domestique :</h4>
+
+                <p class="ProjetDescription">
+                    Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; j'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur. 
+                </p>
+            
+                <ul class="ProjetDescription">
+                    <u>L'afficheur est construit à partir du kit SunFounder Raphael :</u>
+                    <li>
+                        Un LCD 16 caractères sur 2 lignes en I2C (module PCF8574, adresse 0x27),
+                    </li> 
+                    <li>
+                        Trois LEDs sur les broches GPIO 17, 27 et 22 (verte = filtrage actif, jaune = répond mais ne bloque rien, suspect, rouge = injoignable).
+                    </li>
+                </ul>
+                    
+                <h4 class="ProjetDescription">Intégration API et affichage :</h4>
+                
+                <p class="ProjetDescription"> 
+                    Le tableau de bord est écrit en Python (RPLCD pour l'écran, gpiozero pour les LEDs, requests pour l'API) et interroge l'API de Pi-hole toutes les 30 secondes : nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure. <br>
+                    <br>
+                    Le mot de passe administrateur n'est jamais écrit dans le code : il est chargé depuis un fichier d'environnement protégé (chmod 600), conformément à ma policy de secrets, doctrine applicable à tous mes scripts.
+                </p>
+
+                <h4 class="ProjetDescription">Fiabilité par conception :</h4>
+                
+                <p class="ProjetDescription"> 
+                    Chaque panne est un écran, pas un crash : si le Pi-hole ne répond pas, l'afficheur montre "Pi-hole injoignable" et réessaie au cycle suivant, sans jamais s'arrêter ; la session expirée est recâblée automatiquement. <br>
+                    <br>
+                    Le service systemd démarre après le réseau (After=network-online.target), est relancé en cas d'échec (Restart=on-failure) et activé au boot : après une coupure de courant, la maison se rallume et l'afficheur reprend sa garde tout seul, sans intervention. <br>
+                    <br>
+                    Deux pièges de fabrication documentés pour la reconstruction, tous deux des illusions de contexte : d'abord, l'environnement Python doit être créé avec l'option --system-site-packages, car gpiozero ne pilote pas les broches lui-même mais délègue à un pilote de fond (pin factory lgpio), invisible depuis un venv isolé, qui n'en embarque aucun. <br> <br>
+                    Ensuite, le service systemd doit déclarer son WorkingDirectory vers le home, car systemd démarre les services depuis la racine, alors que le pilote lgpio attend son point de rendez-vous au bon endroit : dans les deux cas, le test manuel réussit et seul le déploiement échoue, ce qui justifie ma doctrine de validation de bout en bout.
+                </p>
+
+                <h4 class="ProjetDescription">Compétences :</h4>
+                
+                <ul class="ProjetDescription">
+                    <li>
+                        Électronique de base (I2C, GPIO, LED et résistance)
+                    </li> 
+                    <li>
+                        Python (RPLCD, gpiozero, requests)
+                    </li>
+                    <li>
+                        API REST (authentification par session)
+                    </li>
+                    <li>
+                        Systemd (service au boot, relance automatique)
+                    </li>
+                    <li>
+                        Gestion de secrets (fichier d'environnement chmod 600)
+                    </li>
+                    <li>
+                        Documentation technique et doctrine écrite
+                    </li>
+                </ul>
+
+                <h4 class="ProjetDescription">Acquis clé :</h4>
+
+                <p class="ProjetDescription">
+                    La doctrine "chaque panne est un écran, pas un crash" : un afficheur d'état doit survivre à tout ce qu'il surveille, et une coupure de courant doit se terminer par un afficheur qui reprend sa garde seul, sans qu'aucune main humaine n'intervienne.
+                </p>
+                
+            </div>
+        </div>
+
+    </div>
+
     <h2 class="GrandsTitresh2">COMPETENCES</h2>
 
     <div class="divCompetencesOutils">

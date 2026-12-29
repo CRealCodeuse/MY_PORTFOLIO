@@ -324,6 +324,62 @@ button.addEventListener('click', function() {
 
         "La documentation est une assurance-vie. L'incident a démontré que la doctrine écrite et les exports réguliers réduisent une panne totale à quelques heures de reconstruction guidée.":"Documentation is life insurance. The incident demonstrated that a written policy and regular exports reduce a total failure to a few hours of guided rebuild.",
 
+        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : TITRE + CONCEP., CABLAGE, ... :
+
+        "Projet 6 :":"6TH Project :",
+
+        "TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS)":"PHYSICAL DASHBOARD FOR PI-HOLE (LCD AND LEDS)",
+
+        "Observabilité permanente":"Permanent observability",
+
+        "Conception, câblage et fiabilisation d'un afficheur physique pour le serveur DNS du réseau domestique :":"Design, wiring and hardening of a physical display for the home network's DNS server :",
+
+        "Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; j'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur.":"The Pi-hole filtering DNS server runs on a single Raspberry Pi 5; I wanted its status to be visible in the room, without opening a browser.",
+
+        "L'afficheur est construit à partir du kit SunFounder Raphael :":"The display is built from the SunFounder Raphael kit :",
+
+        "Un LCD 16 caractères sur 2 lignes en I2C (module PCF8574, adresse 0x27),":"A 16x2 character LCD over I2C (PCF8574 module, address 0x27)",
+
+        "Trois LEDs sur les broches GPIO 17, 27 et 22 (verte = filtrage actif, jaune = répond mais ne bloque rien, suspect, rouge = injoignable).":"Three LEDs on GPIO pins 17, 27 and 22 (green = filtering active, yellow = responds but blocks nothing, suspicious, red = unreachable).",
+
+        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : INT API ET AFFICHAGE :
+
+        "Intégration API et affichage :":"API integration and display :",
+
+        "Le tableau de bord est écrit en Python (RPLCD pour l'écran, gpiozero pour les LEDs, requests pour l'API) et interroge l'API de Pi-hole toutes les 30 secondes : nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure.":"The dashboard is written in Python (RPLCD for the screen, gpiozero for the LEDs, requests for the API) and queries the Pi-hole API every 30 seconds: request count, blocked count, filtering percentage, time.",
+
+        "Le mot de passe administrateur n'est jamais écrit dans le code : il est chargé depuis un fichier d'environnement protégé (chmod 600), conformément à ma policy de secrets, doctrine applicable à tous mes scripts.":"The admin password is never hard-coded: it is loaded from a protected environment file (chmod 600), in line with my secrets policy, a doctrine that applies to all my scripts.",        
+
+        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : FIAB PAR CONCEPTION :
+
+        "Fiabilité par conception :":"Reliability by design :",
+
+        "Chaque panne est un écran, pas un crash : si le Pi-hole ne répond pas, l'afficheur montre \"Pi-hole injoignable\" et réessaie au cycle suivant, sans jamais s'arrêter ; la session expirée est recâblée automatiquement.":"Every failure is a screen, not a crash: if Pi-hole does not answer, the display shows \"Pi-hole unreachable\" and retries on the next cycle, never stopping; an expired session is re-established automatically.",
+
+        "Le service systemd démarre après le réseau (After=network-online.target), est relancé en cas d'échec (Restart=on-failure) et activé au boot : après une coupure de courant, la maison se rallume et l'afficheur reprend sa garde tout seul, sans intervention.":"The systemd service starts after the network (After=network-online.target), is restarted on failure (Restart=on-failure) and enabled at boot: after a power outage, the house comes back up and the display resumes its watch on its own, with no intervention.",
+
+        "Deux pièges de fabrication documentés pour la reconstruction, tous deux des illusions de contexte : d'abord, l'environnement Python doit être créé avec l'option --system-site-packages, car gpiozero ne pilote pas les broches lui-même mais délègue à un pilote de fond (pin factory lgpio), invisible depuis un venv isolé, qui n'en embarque aucun.":"Two build traps documented for future rebuilds, both illusions of context: first, the Python environment must be created with the --system-site-packages option, because gpiozero does not drive the pins itself but delegates to a background pin factory (lgpio), invisible from an isolated venv that ships none.",
+
+        "Ensuite, le service systemd doit déclarer son WorkingDirectory vers le home, car systemd démarre les services depuis la racine, alors que le pilote lgpio attend son point de rendez-vous au bon endroit : dans les deux cas, le test manuel réussit et seul le déploiement échoue, ce qui justifie ma doctrine de validation de bout en bout.":"Then, the systemd service must declare its WorkingDirectory to the home, because systemd starts services from the root, while the lgpio driver expects its rendezvous point in the right place: in both cases, the manual test succeeds and only the deployment fails, which is why I validate end to end.",
+
+        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : COMPETENCES :
+
+        "Électronique de base (I2C, GPIO, LED et résistance)":"Basic electronics (I2C, GPIO, LED and resistor)",
+
+        "Python (RPLCD, gpiozero, requests)":"Python (RPLCD, gpiozero, requests)",
+
+        "API REST (authentification par session)":"REST API (session authentication)",
+
+        "Systemd (service au boot, relance automatique)":"Systemd (boot service, automatic restart)",
+
+        "Gestion de secrets (fichier d'environnement chmod 600)":"Secrets management (chmod 600 environment file)",
+
+        "Documentation technique et doctrine écrite":"Technical documentation and written doctrine",
+
+        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : ACQUIS CLES :
+
+        "La doctrine \"chaque panne est un écran, pas un crash\" : un afficheur d'état doit survivre à tout ce qu'il surveille, et une coupure de courant doit se terminer par un afficheur qui reprend sa garde seul, sans qu'aucune main humaine n'intervienne.":"The \"every failure is a screen, not a crash\" doctrine: a status display must outlive everything it watches, and a power outage must end with a display standing its watch alone, with no human hand involved.",
+
         // COMPETENCES GENERALES : 
 
         'Compétences':'Skills',
