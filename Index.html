@@ -139,9 +139,9 @@
         
         <a href="/PROJET-2-TO-DO-LIST/ToDoList.html">
             <h3 class="TitreProjet">
-                Projet 2:<br>
+                PROJET 2 :<br>
                 TO DO LIST<br>
-                Terminé
+                Finalisé
             </h3>
         </a>
 
@@ -188,9 +188,9 @@
 
         <a href="/PROJET-3-CAF-REFONTE-SITE/CafRefonteSite.html">
             <h3 class="TitreProjet">
-                Projet 3:<br>
+                PROJET 3 :<br>
                 REFONTE DU SITE DE LA CAF<br>
-                Format web terminé
+                Déclinaison grand écran finalisée
             </h3>
         </a>
 
@@ -234,7 +234,7 @@
     <div class="divProjets">
 
         <h3 class="TitreProjet">
-            Projet 4:<br>
+            PROJET 4 : NOVEMBRE-DECEMBRE 2026<br>
             ARCHITECTURE ET SÉCURISATION D'UN RÉSEAU LOCAL COMPLET<br>
             Maintenance permanente
         </h3>
@@ -246,21 +246,35 @@
                 <h4 class="ProjetDescription">Conception, audit et défense en profondeur d'un réseau domestique multi-machines :</h4>
 
                 <p class="ProjetDescription">
-                    Conception et administration complète d'un réseau local de 8 appareils hétérogènes (Linux Ubuntu, Fedora, Debian, iOS) autour d'un adressage maîtrisé : IP statiques et réservations DHCP par adresse MAC, afin de figer l'identité de chaque machine et de servir de fondation aux règles de pare-feu.
+                    Conception et administration complètes d'un réseau local de 8 appareils hétérogènes (Linux Ubuntu, Fedora, Debian, iOS) autour d'un adressage maîtrisé : IP statiques et réservations DHCP par adresse MAC, afin de figer l'identité de chaque machine et de servir de fondation aux règles de pare-feu.
                 </p>
 
                 <h4 class="ProjetDescription">Sécurité en couches (défense en profondeur) :</h4>
                 
                 <ul class="ProjetDescription">
-                    <li>Pare-feu ufw sur chaque machine, selon un principe de moindre privilège : les postes clients n'ont aucune règle entrante, les serveurs n'ouvrent que leurs ports de service, restreints au LAN ;</li> 
-                    <br>
-                    <li>Filtrage sortant liste blanche sur le poste d'administration : chaque flux sortant est une exception explicite et documentée (DNS, NTP, HTTPS, SSH ciblé, tunnel VPN) ;</li>
-                    <br>
-                    <li>Accès SSH durci et restreint par IP source (PermitRootLogin no, limitation des tentatives, fail2ban avec bannissement automatique) : seules deux machines d'administration désignées peuvent joindre les serveurs ;</li>
-                    <br>
-                    <li>Audit de sécurité système avec Lynis (248 tests) et durcissement du noyau via sysctl (11 paramètres kernel durcis) ; mises à jour de sécurité automatisées (unattended-upgrades) ;</li>
-                    <br>
-                    <li>Durcissement du Wi-Fi (WPS désactivé, WPA2-AES minimum) et doctrine documentée : la box garde la porte du LAN, le pare-feu garde chaque machine à l'intérieur.</li>
+                    <li>
+                        Pare-feu ufw sur chaque machine, selon un principe de moindre privilège : les postes clients n'ont aucune règle entrante, les serveurs n'ouvrent que leurs ports de service, restreints au LAN ;
+                    </li> 
+                        <br>
+                    <li>
+                        Filtrage sortant en liste blanche sur le poste d'administration : chaque flux sortant est une exception explicite et documentée (DNS, NTP, HTTPS, SSH ciblé, tunnel VPN) ;
+                    </li>
+                        <br>
+                    <li>
+                        Accès SSH durci et restreint par IP source (PermitRootLogin no, limitation des tentatives, fail2ban avec bannissement automatique) : seules deux machines d'administration désignées peuvent joindre les serveurs ;
+                    </li>
+                        <br>
+                    <li>
+                        Audit de sécurité système avec Lynis (248 tests) et durcissement du noyau via sysctl (11 paramètres noyau durcis) ;
+                    </li>
+                        <br>
+                    <li>
+                        Mises à jour de sécurité automatisées (unattended-upgrades) ;
+                    </li>
+                        <br>
+                    <li>
+                        Durcissement du Wi-Fi (WPS désactivé, WPA2-AES minimum) et doctrine documentée : la box garde la porte du LAN, le pare-feu garde chaque machine à l'intérieur.
+                    </li>
                 </ul>
 
                 <h4 class="ProjetDescription">Compétences :</h4>
@@ -289,7 +303,7 @@
     <div class="divProjets">
 
         <h3 class="TitreProjet">
-            Projet 5 :<br>
+            PROJET 5 : DECEMBRE 2026<br>
             SERVEUR DNS FILTRANT PI-HOLE SUR RASPBERRY PI<br>
             Maintenance permanente
         </h3>
@@ -313,7 +327,7 @@
                     <br>
                     <li>Pare-feu minimaliste : seuls les ports de service (DNS 53, admin 443) sont ouverts, restreints au LAN ; SSH limité aux seules IP d'administration, avec fail2ban en protection anti-brute-force ;</li>
                     <br>
-                    <li>Sauvegarde et plan de reprise : export de configuration chiffré de bout en bout (Teleporter) répliqué vers un stockage cloud chiffré, procédure de reconstruction éprouvée en réel (reconstruction intégrale du serveur avec restauration de la doctrine documentée) ;</li>
+                    <li>Sauvegarde et plan de reprise : export de configuration chiffré de bout en bout (Teleporter) répliqué vers un stockage cloud chiffré, procédure de reconstruction éprouvée en conditions réelles (reconstruction intégrale du serveur avec restauration de la doctrine documentée) ;</li>
                     <br>
                     <li>Maintenance automatisée : mises à jour de sécurité Debian automatiques, script de mise à jour hebdomadaire planifié (cron) pour l'application elle-même ;</li>
                     <br>
@@ -377,7 +391,7 @@
                 <h4 class="ProjetDescription">Remise en service de bout en bout :</h4>
                 
                 <ul class="ProjetDescription"> 
-                    <li>Système vierge installé et doctrine de sécurité restaurée : pare-feu liste blanche sortante, SSH durci, durcissement noyau;</li>
+                    <li>Système vierge installé et doctrine de sécurité restaurée : pare-feu liste blanche sortante, SSH durci, durcissement noyau ;</li>
                     <br>
                     <li>Inventaire logiciel reconstruit depuis la liste des paquets exportée avant l'incident (le réflexe de documentation qui paie);</li>
                     <br>
@@ -398,7 +412,7 @@
     <div class="divProjets">
 
         <h3 class="TitreProjet">
-            Projet 6 :<br>
+            PROJET 6 : DECEMBRE 2026<br>
             TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD et LEDs)<br>
             Observabilité permanente
         </h3>
@@ -410,7 +424,7 @@
                 <h4 class="ProjetDescription">Conception, câblage et fiabilisation d'un afficheur physique pour le serveur DNS du réseau domestique :</h4>
 
                 <p class="ProjetDescription">
-                    Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; j'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur. 
+                    Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; J'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur. 
                 </p>
             
                 <ul class="ProjetDescription">
@@ -428,7 +442,7 @@
                 <p class="ProjetDescription"> 
                     Le tableau de bord est écrit en Python (RPLCD pour l'écran, gpiozero pour les LEDs, requests pour l'API) et interroge l'API de Pi-hole toutes les 30 secondes : nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure. <br>
                     <br>
-                    Le mot de passe administrateur n'est jamais écrit dans le code : il est chargé depuis un fichier d'environnement protégé (chmod 600), conformément à ma policy de secrets, doctrine applicable à tous mes scripts.
+                    Le mot de passe administrateur n'est jamais écrit dans le code : il est chargé depuis un fichier d'environnement dédié, conformément à ma doctrine de gestion des secrets, applicable à tous mes scripts.
                 </p>
 
                 <h4 class="ProjetDescription">Fiabilité par conception :</h4>
@@ -446,7 +460,7 @@
                 
                 <ul class="ProjetDescription">
                     <li>
-                        Électronique de base (I2C, GPIO, LED et résistance)
+                        Electronique de base (I2C, GPIO, LED et résistance)
                     </li> 
                     <li>
                         Python (RPLCD, gpiozero, requests)
@@ -469,6 +483,116 @@
 
                 <p class="ProjetDescription">
                     La doctrine "chaque panne est un écran, pas un crash" : un afficheur d'état doit survivre à tout ce qu'il surveille, et une coupure de courant doit se terminer par un afficheur qui reprend sa garde seul, sans qu'aucune main humaine n'intervienne.
+                </p>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <div class="divProjets">
+
+        <h3 class="TitreProjet">
+            PROJET 7 : DECEMBRE 2026<br>
+            SUPERVISION DU RÉSEAU AVEC UPTIME KUMA ET ÉCRAN D'ÉTAT SUR LE LCD<br>
+            Vigilance permanente, du capteur à l'afficheur
+        </h3>
+
+        <div class="divProjetSeul">
+
+            <div class="ProjetDroite">
+
+                <h4 class="ProjetDescription">Déploiement d'un outil de supervision open source, sécurisation en profondeur de son accès, et extension du tableau de bord physique pour afficher l'état des sondes :</h4>
+
+                <p class="ProjetDescription">
+                    Un réseau filtrant, c'est bien ; savoir en permanence ce qui vit dedans, c'est mieux. J'ai déployé Uptime Kuma sur le Raspberry Pi du réseau, un outil de supervision open source qui interroge des sondes à intervalles réguliers et garde l'historique. <br>
+                    <br>
+                    Dans la foulée, j'ai étendu le tableau de bord physique existant (Projet 6) pour qu'il affiche aussi l'état des sondes : le LCD est devenu le tableau de bord complet de la maison.
+                </p>
+                    
+                <h4 class="ProjetDescription">Six sondes pour les services essentiels :</h4>
+                
+                <p class="ProjetDescription"> 
+                    Le DNS du Pi-hole, sa console d'administration, les deux accès SSH (en LAN et via le tunnel VPN Tailscale), Uptime Kuma lui-même (une supervision qui ne se surveille pas ne surveille rien), et une sonde HTTP vers un site public, qui prouve que l'Internet global fonctionne au-delà de mon LAN. <br>
+                    <br>
+                    Une page de statut interne, intitulée "zoo", présente l'état des six sondes en un coup d'œil, sans exposer aucune donnée d'administration : une vitrine honnête du réseau, réservée au LAN et au tunnel VPN.
+                </p>
+
+                <h4 class="ProjetDescription">Sécurité en couches (défense en profondeur) :</h4>
+                
+                <ul class="ProjetDescription"> 
+                    <li>
+                        Uptime Kuma écoute uniquement en localhost : aucun port de supervision n'est exposé directement.
+                    </li>
+                        <br>
+                    <li>
+                        Un reverse proxy nginx est le seul chemin public : HTTPS imposé avec un certificat émis par ma propre autorité (mkcert), et le pare-feu ufw n'ouvre que les ports nécessaires. 
+                    </li>
+                        <br>
+                    <li>
+                        Depuis l'extérieur, l'accès passe par le VPN Tailscale : aucune porte n'est ouverte sur Internet.
+                    </li>
+                </ul>
+
+                <h4 class="ProjetDescription">Extension du tableau de bord physique :</h4>
+                
+                <p class="ProjetDescription"> 
+                    L'écran existant n'a pas été remplacé, seulement complété : les écrans Pi-hole tournent comme avant, et un écran s'insère dans la rotation, cinq secondes chacun, montrant les sondes par groupes (Pih, SSH, Kum, Net) avec leur état UP ou DN.
+                </p>
+
+                <h4 class="ProjetDescription">Diagnostic d'API en production :</h4>
+                
+                <p class="ProjetDescription"> 
+                    La route officielle de la page de statut a d'abord renvoyé un JSON bien formé, puis s'est mise à servir l'interface HTML de l'outil, sans cause identifiée (page publiée, aucune sonde en pause). <br>
+                    <br>
+                    Plutôt que de me battre avec une source capricieuse, j'ai changé de source : l'export Prometheus (/metrics), authentifié par une clé d'API dédiée, authentification Basic à nom d'utilisateur vide, doctrine documentée de l'outil. <br>
+                    <br>
+                    La clé d'API est protégée comme le mot de passe administrateur : chargée depuis un fichier d'environnement dédié, jamais écrite dans le code ni passée sur la ligne de commande.
+                </p>
+
+                <h4 class="ProjetDescription">Fiabilité et piège de parsing :</h4>
+                
+                <p class="ProjetDescription"> 
+                    La lecture des données a livré son propre piège : les noms des sondes contiennent des espaces ("Pi-hole DNS (LAN)"), et ma découpe des lignes au premier espace faisait passer tout le zoo en panne. <br>
+                    <br>
+                    Le correctif : couper sur l'accolade fermante, jamais sur un espace ; symptôme repéré en une ligne de journal ("Zoo : 0"), corrigé en dix minutes. <br>
+                    <br>
+                    Validation de bout en bout : mise en pause volontaire d'une sonde dans l'outil, apparition du DN sur l'écran au cycle suivant, retour à UP après reprise, puis bascule du service systemd (arrêt, test manuel, redémarrage, journal vérifié).
+                </p>
+
+                <h4 class="ProjetDescription">Compétences :</h4>
+                
+                <ul class="ProjetDescription">
+                    <li>
+                        Supervision de services (sondes HTTP, DNS, port)
+                    </li> 
+                    <li>
+                        Reverse proxy (nginx) et PKI maison (mkcert)
+                    </li>
+                    <li>
+                        Pare-feu (ufw)
+                    </li>
+                    <li>
+                        VPN (Tailscale, accès distant)
+                    </li>
+                    <li>
+                        Diagnostic d'API en production
+                    </li>
+                    <li>
+                        Export Prometheus (/metrics) et authentification par clé d'API
+                    </li>
+                    <li>
+                        Tests de validation de bout en bout
+                    </li>
+                    <li>
+                        Documentation technique et doctrine écrite
+                    </li>
+                </ul>
+
+                <h4 class="ProjetDescription">Acquis clé :</h4>
+
+                <p class="ProjetDescription">
+                    Deux réflexes qui se valent : surveiller la supervision (la sonde qui surveille l'outil lui-même garantit que la vigilance ne s'endort pas), et rester souple sur la source de données : quand une route d'API devient capricieuse, le bon réflexe n'est pas de la forcer mais d'en changer, ici pour l'export Prometheus, validé par un test vivant (sonde en pause volontaire) plutôt qu'un affichage de UP décoratifs.
                 </p>
                 
             </div>
