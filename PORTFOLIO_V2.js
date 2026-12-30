@@ -310,7 +310,7 @@ button.addEventListener('click', function() {
 
         "PROJET 6 : DECEMBRE 2026":"6TH PROJECT : DECEMBER 2026",
 
-        "TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD et LEDs)":"PHYSICAL DASHBOARD FOR PI-HOLE (LCD AND LEDs)",
+        "TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD)":"PHYSICAL DASHBOARD FOR PI-HOLE (LCD)",
 
         "Observabilité permanente":"Continuous observability",
 
@@ -318,17 +318,13 @@ button.addEventListener('click', function() {
 
         "Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; J'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur.":"The Pi-hole filtering DNS server runs on a single Raspberry Pi 5 ; I wanted its status to be visible in the room, without opening a browser.",
 
-        "L'afficheur est construit à partir du kit SunFounder Raphael :":"The display is built from the SunFounder Raphael kit :",
-
-        "Un LCD 16 caractères sur 2 lignes en I2C (module PCF8574, adresse 0x27),":"A 16x2 character LCD over I2C (PCF8574 module, address 0x27)",
-
-        "Trois LEDs sur les broches GPIO 17, 27 et 22 (verte = filtrage actif, jaune = répond mais ne bloque rien, suspect, rouge = injoignable).":"Three LEDs on GPIO pins 17, 27 and 22 (green = filtering active, yellow = responds but blocks nothing, suspicious, red = unreachable).",
+        "L'afficheur est construit à partir du kit SunFounder Raphael : un LCD de 16 caractères sur 2 lignes en I2C (module PCF8574, adresse 0x27). Les trois LEDs du montage initial ont été retirées fin décembre 2026 : l'écran seul dit tout ce qu'elles voulaient dire, avec moins de câbles à fiabiliser.":"The display is built from the SunFounder Raphael kit : a 16-character, 2-line LCD over I2C (PCF8574 module, address 0x27). The three LEDs from the initial build were removed in late December 2026 : the screen alone says everything they used to say, with fewer cables to keep reliable.",
 
         //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : INT API ET AFFICHAGE :
 
         "Intégration API et affichage :":"API integration and display :",
 
-        "Le tableau de bord est écrit en Python (RPLCD pour l'écran, gpiozero pour les LEDs, requests pour l'API) et interroge l'API de Pi-hole toutes les 30 secondes : nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure.":"The dashboard is written in Python (RPLCD for the screen, gpiozero for the LEDs, requests for the API) and queries the Pi-hole API every 30 seconds : request count, blocked count, filtering percentage, time.",
+        "Le tableau de bord est écrit en Python (RPLCD pour l'écran, requests pour les API) et alterne deux écrans de 5 secondes : l'écran Pi-hole (nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure) et l'écran \"zoo\", qui affiche l'état des six sondes de supervision du serveur, regroupées en quatre indicateurs : DNS, SSH, supervision elle-même, Internet.":"The dashboard is written in Python (RPLCD for the screen, requests for the APIs) and alternates two 5-second screens : the Pi-hole screen (number of queries, blocked queries, filtering percentage, time) and the \"zoo\" screen, which shows the state of the server's six monitoring probes, grouped into four indicators : DNS, SSH, monitoring itself, Internet.",
 
         "Le mot de passe administrateur n'est jamais écrit dans le code : il est chargé depuis un fichier d'environnement dédié, conformément à ma doctrine de gestion des secrets, applicable à tous mes scripts.":"The admin password is never hard-coded : it is loaded from a dedicated environment file, in line with my secrets management doctrine, applicable to all my scripts.",        
 
@@ -340,25 +336,25 @@ button.addEventListener('click', function() {
 
         "Le service systemd démarre après le réseau (After=network-online.target), est relancé en cas d'échec (Restart=on-failure) et activé au boot : après une coupure de courant, la maison se rallume et l'afficheur reprend sa garde tout seul, sans intervention.":"The systemd service starts after the network (After=network-online.target), is restarted on failure (Restart=on-failure) and enabled at boot : after a power outage, the house comes back up and the display resumes its watch on its own, with no intervention.",
 
-        "Deux pièges de fabrication documentés pour la reconstruction, tous deux des illusions de contexte : d'abord, l'environnement Python doit être créé avec l'option --system-site-packages, car gpiozero ne pilote pas les broches lui-même mais délègue à un pilote de fond (pin factory lgpio), invisible depuis un venv isolé, qui n'en embarque aucun.":"Two build traps documented for future rebuilds, both illusions of context : first, the Python environment must be created with the --system-site-packages option, because gpiozero does not drive the pins itself but delegates to a pin factory (lgpio), invisible from an isolated venv that ships none.",
+        "Deux pièges de fabrication documentés pour la reconstruction, tous deux des illusions de contexte : d'abord, l'environnement Python doit être créé avec l'option --system-site-packages, faute de quoi les pilotes de broches du système (lgpio) restent invisibles depuis un venv isolé — un vestige du temps des LEDs, mais la règle vaut toujours pour tout montage qui touche au GPIO.":"Two manufacturing pitfalls documented for the rebuild, both context illusions : first, the Python environment must be created with the --system-site-packages option, otherwise the system's pin drivers (lgpio) stay invisible from an isolated venv — a leftover from the LED era, but the rule still holds for any build that touches the GPIO.",
 
-        "Ensuite, le service systemd doit déclarer son WorkingDirectory vers le home, car systemd démarre les services depuis la racine, alors que le pilote lgpio attend son point de rendez-vous au bon endroit : dans les deux cas, le test manuel réussit et seul le déploiement échoue, ce qui justifie ma doctrine de validation de bout en bout.":"Then, the systemd service must declare its WorkingDirectory to the home, because systemd starts services from the root, while the lgpio driver expects its rendezvous point in the right place : in both cases, the manual test succeeds and only the deployment fails, which justifies my end-to-end validation doctrine.",
+        "Ensuite, le service systemd doit déclarer son WorkingDirectory vers le home, car systemd démarre les services depuis la racine, alors que les pilotes de bas niveau attendent leur point de rendez-vous au bon endroit : dans les deux cas, le test manuel réussit et seul le déploiement échoue, ce qui justifie ma doctrine de validation de bout en bout.":"Then, the systemd service must declare its WorkingDirectory pointing to the home directory, because systemd starts services from the root, while low-level drivers expect their meeting point in the right place : in both cases the manual test succeeds and only the deployment fails, which justifies my policy of end-to-end validation.",
 
         //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : COMPETENCES :
 
-        "Electronique de base (I2C, GPIO, LED et résistance)":"Basic electronics (I2C, GPIO, LED and resistor)",
+        "Electronique de base (I2C, GPIO)":"Basic electronics (I2C, GPIO)",
 
-        "Python (RPLCD, gpiozero, requests)":"Python (RPLCD, gpiozero, requests)",
+        "Python (RPLCD, requests)":"Python (RPLCD, requests)",
 
         "API REST (authentification par session)":"REST API (session authentication)",
 
         "Systemd (service au boot, relance automatique)":"Systemd (service at boot, automatic restart)",
 
-        "Gestion de secrets (fichier d'environnement)":"Secrets management (environment file)",
+        "Gestion de secrets (fichier d'environnement dédié)":"Secrets management (dedicated environment file)",
 
         "Documentation technique et doctrine écrite":"Technical documentation and written security policy",
 
-        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD ET LEDS) : ACQUIS CLES :
+        //PROJET 6 : TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD) : ACQUIS CLES :
 
         "La doctrine \"chaque panne est un écran, pas un crash\" : un afficheur d'état doit survivre à tout ce qu'il surveille, et une coupure de courant doit se terminer par un afficheur qui reprend sa garde seul, sans qu'aucune main humaine n'intervienne.":"The \"every failure is a screen, not a crash\" doctrine : a status display must outlive everything it watches, and a power outage must end with a display standing its watch alone, without any human intervention.",
 

@@ -413,7 +413,7 @@
 
         <h3 class="TitreProjet">
             PROJET 6 : DECEMBRE 2026<br>
-            TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD et LEDs)<br>
+            TABLEAU DE BORD PHYSIQUE POUR PI-HOLE (LCD)<br>
             Observabilité permanente
         </h3>
 
@@ -424,23 +424,15 @@
                 <h4 class="ProjetDescription">Conception, câblage et fiabilisation d'un afficheur physique pour le serveur DNS du réseau domestique :</h4>
 
                 <p class="ProjetDescription">
-                    Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; J'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur. 
+                    Le serveur DNS filtrant Pi-hole tourne sur un Raspberry Pi 5 unique ; J'ai voulu que son état soit visible dans la pièce, sans ouvrir un navigateur. <br>
+                    <br>
+                    L'afficheur est construit à partir du kit SunFounder Raphael : un LCD de 16 caractères sur 2 lignes en I2C (module PCF8574, adresse 0x27). Les trois LEDs du montage initial ont été retirées fin décembre 2026 : l'écran seul dit tout ce qu'elles voulaient dire, avec moins de câbles à fiabiliser.
                 </p>
-            
-                <ul class="ProjetDescription">
-                    <u>L'afficheur est construit à partir du kit SunFounder Raphael :</u>
-                    <li>
-                        Un LCD 16 caractères sur 2 lignes en I2C (module PCF8574, adresse 0x27),
-                    </li> 
-                    <li>
-                        Trois LEDs sur les broches GPIO 17, 27 et 22 (verte = filtrage actif, jaune = répond mais ne bloque rien, suspect, rouge = injoignable).
-                    </li>
-                </ul>
                     
                 <h4 class="ProjetDescription">Intégration API et affichage :</h4>
                 
                 <p class="ProjetDescription"> 
-                    Le tableau de bord est écrit en Python (RPLCD pour l'écran, gpiozero pour les LEDs, requests pour l'API) et interroge l'API de Pi-hole toutes les 30 secondes : nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure. <br>
+                    Le tableau de bord est écrit en Python (RPLCD pour l'écran, requests pour les API) et alterne deux écrans de 5 secondes : l'écran Pi-hole (nombre de requêtes, requêtes bloquées, pourcentage de filtrage, heure) et l'écran "zoo", qui affiche l'état des six sondes de supervision du serveur, regroupées en quatre indicateurs : DNS, SSH, supervision elle-même, Internet. <br>
                     <br>
                     Le mot de passe administrateur n'est jamais écrit dans le code : il est chargé depuis un fichier d'environnement dédié, conformément à ma doctrine de gestion des secrets, applicable à tous mes scripts.
                 </p>
@@ -452,18 +444,19 @@
                     <br>
                     Le service systemd démarre après le réseau (After=network-online.target), est relancé en cas d'échec (Restart=on-failure) et activé au boot : après une coupure de courant, la maison se rallume et l'afficheur reprend sa garde tout seul, sans intervention. <br>
                     <br>
-                    Deux pièges de fabrication documentés pour la reconstruction, tous deux des illusions de contexte : d'abord, l'environnement Python doit être créé avec l'option --system-site-packages, car gpiozero ne pilote pas les broches lui-même mais délègue à un pilote de fond (pin factory lgpio), invisible depuis un venv isolé, qui n'en embarque aucun. <br> <br>
-                    Ensuite, le service systemd doit déclarer son WorkingDirectory vers le home, car systemd démarre les services depuis la racine, alors que le pilote lgpio attend son point de rendez-vous au bon endroit : dans les deux cas, le test manuel réussit et seul le déploiement échoue, ce qui justifie ma doctrine de validation de bout en bout.
+                    Deux pièges de fabrication documentés pour la reconstruction, tous deux des illusions de contexte : d'abord, l'environnement Python doit être créé avec l'option --system-site-packages, faute de quoi les pilotes de broches du système (lgpio) restent invisibles depuis un venv isolé — un vestige du temps des LEDs, mais la règle vaut toujours pour tout montage qui touche au GPIO.
+                    <br> <br>
+                    Ensuite, le service systemd doit déclarer son WorkingDirectory vers le home, car systemd démarre les services depuis la racine, alors que les pilotes de bas niveau attendent leur point de rendez-vous au bon endroit : dans les deux cas, le test manuel réussit et seul le déploiement échoue, ce qui justifie ma doctrine de validation de bout en bout.
                 </p>
 
                 <h4 class="ProjetDescription">Compétences :</h4>
                 
                 <ul class="ProjetDescription">
                     <li>
-                        Electronique de base (I2C, GPIO, LED et résistance)
+                        Electronique de base (I2C, GPIO)
                     </li> 
                     <li>
-                        Python (RPLCD, gpiozero, requests)
+                        Python (RPLCD, requests)
                     </li>
                     <li>
                         API REST (authentification par session)
@@ -472,7 +465,7 @@
                         Systemd (service au boot, relance automatique)
                     </li>
                     <li>
-                        Gestion de secrets (fichier d'environnement chmod 600)
+                        Gestion de secrets (fichier d'environnement dédié)
                     </li>
                     <li>
                         Documentation technique et doctrine écrite
